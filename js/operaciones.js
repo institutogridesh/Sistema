@@ -300,10 +300,10 @@ async function aumentardeuda() {
 }
 
 function Validar() {
-  const opcion = confirm("¿Seguro que desea iniciar la semana?");
+  const opcion = confirm("¿Seguro que desea iniciar el mes?");
   if (opcion) {
     aumentardeuda();
-    alert("La semana inició con éxito");
+    alert("El mes inició con éxito");
   }
 }
 
