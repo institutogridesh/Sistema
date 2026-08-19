@@ -1,0 +1,906 @@
+/* ============================================
+   css/estilo.css - VERSIÓN COMPLETA Y CORREGIDA
+   ============================================ */
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fa;
+  color: #2d3748;
+}
+
+/* ============================================
+   LOGIN
+   ============================================ */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #2d3748;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.login-box {
+  background: white;
+  padding: 40px 35px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.login-box img {
+  display: block;
+  margin: 0 auto 25px;
+  max-width: 80%;
+}
+
+.login-box .input-field {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 10px 0;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: #2d3748;
+  transition: border-color 0.2s;
+}
+
+.login-box .input-field:focus {
+  outline: none;
+  border-color: #4a6cf7;
+}
+
+.login-box .btn-primary {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: #4a6cf7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-box .btn-primary:hover {
+  background: #3a56d4;
+}
+
+/* ============================================
+   INPUTS GENERALES
+   ============================================ */
+.input-field,
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: #2d3748;
+  transition: border-color 0.2s;
+}
+
+.input-field:focus,
+.form-control:focus {
+  outline: none;
+  border-color: #4a6cf7;
+}
+
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: #2d3748;
+  appearance: auto;
+  transition: border-color 0.2s;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #4a6cf7;
+}
+
+.form-label {
+  display: block;
+  margin: 4px 0 2px 8px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Colores de botones */
+.btn-primary {
+  background: #4a6cf7;
+  color: white;
+}
+.btn-primary:hover { background: #3a56d4; }
+
+.btn-success {
+  background: #48bb78;
+  color: white;
+}
+.btn-success:hover { background: #38a169; }
+
+.btn-danger {
+  background: #fc8181;
+  color: white;
+}
+.btn-danger:hover { background: #e53e3e; }
+
+.btn-warning {
+  background: #ecc94b;
+  color: #2d3748;
+}
+.btn-warning:hover { background: #d69e2e; }
+
+.btn-info {
+  background: #63b3ed;
+  color: white;
+}
+.btn-info:hover { background: #4299e1; }
+
+.btn-light {
+  background: #edf2f7;
+  color: #2d3748;
+  border: 1.5px solid #e2e8f0;
+}
+.btn-light:hover { background: #e2e8f0; }
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  background: white;
+  padding: 12px 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nav-brand img {
+  vertical-align: middle;
+}
+
+.nav-toggler {
+  display: none;
+  background: none;
+  border: 1.5px solid #e2e8f0;
+  color: #2d3748;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.nav-collapse {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu a {
+  color: #2d3748;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.nav-menu a:hover {
+  background: #f7fafc;
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: white;
+  min-width: 220px;
+  list-style: none;
+  padding: 6px 0;
+  border-radius: 8px;
+  z-index: 1000;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border: 1px solid #edf2f7;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 20px;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+  background: #f7fafc;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-actions .btn-success,
+.nav-actions .btn-danger {
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  min-height: 40px;
+  min-width: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+.container {
+  max-width: 1400px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+/* ============================================
+   COLORES DE FONDO
+   ============================================ */
+.bg-dark { background: #2d3748; }
+.bg-light { background: #f7fafc; }
+.bg-secondary { background: #4a6cf7; }
+.bg-white { background: white; }
+.text-white { color: white; }
+.text-dark { color: #2d3748; }
+
+/* ============================================
+   TARJETAS
+   ============================================ */
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-body.bg-secondary {
+  border-radius: 12px;
+}
+
+.card-text {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.card-text strong {
+  color: #4a5568;
+  min-width: 100px;
+  display: inline-block;
+}
+
+/* ============================================
+   TABLAS
+   ============================================ */
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table th {
+  background: #2d3748;
+  color: white;
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 14px;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover td {
+  background: #f7fafc;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-success {
+  background: #48bb78;
+  color: white;
+}
+
+.badge-danger {
+  background: #fc8181;
+  color: white;
+}
+
+.badge-warning {
+  background: #ecc94b;
+  color: #2d3748;
+}
+
+.badge-info {
+  background: #63b3ed;
+  color: white;
+}
+
+/* ============================================
+   SWITCH
+   ============================================ */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.form-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-check-input {
+  width: 44px;
+  height: 24px;
+  appearance: none;
+  background: #cbd5e0;
+  border-radius: 24px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.form-check-input:checked {
+  background: #48bb78;
+}
+
+.form-check-input::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.form-check-input:checked::before {
+  transform: translateX(20px);
+}
+
+.form-check-label {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ============================================
+   MODALES
+   ============================================ */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 92%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf2f7;
+  padding: 18px 24px;
+  background: #f7fafc;
+  border-radius: 12px 12px 0 0;
+}
+
+.modal-header h1,
+.modal-header h2,
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.modal-close {
+  font-size: 28px;
+  cursor: pointer;
+  color: #a0aec0;
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 0 6px;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: #2d3748;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-body.bg-dark {
+  background: #2d3748;
+  border-radius: 0 0 12px 12px;
+}
+
+.modal-body.bg-dark .form-label {
+  color: #e2e8f0;
+}
+
+/* ============================================
+   DOCUMENTOS - Botones dentro de modales
+   ============================================ */
+.doc-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.doc-buttons .btn {
+  flex: 1;
+  min-width: 120px;
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+/* ============================================
+   BOTONES btn-block dentro de modales
+   ============================================ */
+.btn-success.btn-block,
+.btn-info.btn-block {
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 8px;
+  min-height: 56px;
+  width: 100%;
+  display: block;
+  text-align: center;
+}
+
+/* ============================================
+   BOTONES PEQUEÑOS (tablas)
+   ============================================ */
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  min-height: 32px;
+  min-width: 36px;
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.d-flex { display: flex; }
+.flex-row { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.justify-content-between { justify-content: space-between; }
+.justify-content-center { justify-content: center; }
+.justify-content-around { justify-content: space-around; }
+.align-items-center { align-items: center; }
+
+.m-2 { margin: 8px; }
+.mx-2 { margin: 0 8px; }
+.my-2 { margin: 8px 0; }
+.my-4 { margin: 16px 0; }
+
+.p-2 { padding: 8px; }
+.p-3 { padding: 16px; }
+
+.w-100 { width: 100%; }
+.w-90 { width: 90%; }
+
+.col-3 { width: 25%; }
+.col-5 { width: 41.66%; }
+.col-9 { width: 75%; }
+.col-sm-12 { width: 100%; }
+
+.text-center { text-align: center; }
+
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 16px; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .nav-toggler { display: block; }
+  
+  .nav-collapse {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 16px;
+  }
+  
+  .nav-collapse.show { display: flex; }
+  
+  .nav-menu {
+    flex-direction: column;
+    width: 100%;
+    gap: 2px;
+  }
+  
+  .nav-actions {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 12px;
+  }
+  
+  .nav-actions .btn-success,
+  .nav-actions .btn-danger {
+    width: 100%;
+  }
+  
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding-left: 20px;
+  }
+  
+  .col-3, .col-5, .col-9 {
+    width: 100%;
+  }
+  
+  .d-flex.flex-row {
+    flex-direction: column;
+  }
+  
+  .modal-content {
+    width: 95%;
+    margin: 10px;
+  }
+  
+  .doc-buttons .btn {
+    min-width: 100%;
+  }
+  
+  .card-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 24px 20px;
+  }
+  
+  .table {
+    font-size: 12px;
+  }
+  
+  .table th,
+  .table td {
+    padding: 8px 10px;
+  }
+  
+  .modal-header h1,
+  .modal-header h2 {
+    font-size: 17px;
+  }
+  
+  .modal-body {
+    padding: 16px;
+  }
+}
+
+/* ===== FORMULARIO PROFESORES ===== */
+#herramientas .card .d-flex.flex-wrap > div {
+  padding: 4px 8px;
+}
+
+#herramientas .card .d-flex.flex-wrap .col-6,
+#herramientas .card .d-flex.flex-wrap .col-12 {
+  margin-bottom: 8px;
+}
+
+#herramientas .card .form-label {
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 14px;
+}
+
+#herramientas .card select[multiple] {
+  min-height: 120px;
+}
+
+#herramientas .card .btn {
+  min-height: 44px;
+}
+
+/* ===== TABLA PROFESORES ===== */
+#tablaProfesores td {
+  vertical-align: middle;
+}
+
+#tablaProfesores .badge {
+  font-size: 11px;
+  padding: 4px 10px;
+}
+/* ===== ACTA DE EXÁMENES - Ajustes ===== */
+#actaDatosContainer .table input[type="number"],
+#actaDatosContainer .table input[type="text"] {
+  min-width: 60px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+#actaDatosContainer .table td {
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+
+#actaDatosContainer .table th {
+  padding: 6px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Inputs pequeños para SD y NP */
+#actaDatosContainer .table input#sd_,
+#actaDatosContainer .table input#np_ {
+  width: 50px;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Checkboxes centrados */
+#actaDatosContainer .table input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Tarjeta más ancha */
+#actaDatosContainer .card-body {
+  padding: 24px 30px;
+}
+
+/* ===== BOTONES DE DOCUMENTOS EN MODAL ===== */
+.doc-buttons .btn-success {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 44px;
+  min-width: 100px;
+}
+
+.doc-buttons .btn-success:hover {
+  background: #1e8449;
+}
+
+/* ===== ASISTENCIA ===== */
+.asistencia-container .card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+
+.asistencia-container .card-header {
+  padding: 12px 20px;
+  border-radius: 12px 12px 0 0;
+  font-weight: 600;
+}
+
+.asistencia-container .card-body {
+  padding: 20px;
+}
+
+.asistencia-container .btn-lg {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  min-height: 48px;
+}
+
+.asistencia-container .form-select {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+#resultadoAlumno .card,
+#resultadoProfesor .card {
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+#resultadoAlumno .card {
+  border-color: #28a745 !important;
+}
+
+#resultadoProfesor .card {
+  border-color: #007bff !important;
+}
+
+/* ===== RESPONSIVE ASISTENCIA ===== */
+@media (max-width: 768px) {
+  .asistencia-container .col-md-6 {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  
+  .asistencia-container .d-flex {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .asistencia-container .d-flex .btn {
+    width: 100%;
+  }
+  
+  .asistencia-container .d-flex.gap-2 {
+    flex-wrap: wrap;
+  }
+  
+  .asistencia-container .d-flex.gap-2 .form-select {
+    width: 100% !important;
+  }
+  
+  .asistencia-container .d-flex.gap-2 .btn {
+    width: 100%;
+  }
+}
+
+
+.asistencia-container .card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+
+.asistencia-container .card-header {
+  font-weight: 600;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+@media (max-width: 700px) {
+  .asistencia-container [style*="display:flex; flex-wrap:wrap;"] {
+    flex-direction: column;
+  }
+}
+

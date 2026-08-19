@@ -1,0 +1,4 @@
+supabase = supabase.createClient(
+  'https://eulhxavwopcmyigwbhlo.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV1bGh4YXZ3b3BjbXlpZ3diaGxvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU4NjM2MDQsImV4cCI6MjEwMTQzOTYwNH0.auOD9jEHGIeilIrw-tctkMlK7JgqvOoz6rn2YaXbT9c'
+);

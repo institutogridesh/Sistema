@@ -1,0 +1,195 @@
+<!-- main.html - Dashboard (sin Bootstrap) -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUG</title>
+  <link rel="shortcut icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="bg-dark">
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="nav-brand" href="main.html">
+      <img src="img/logo.png" width="100" alt="Logo">
+    </a>
+    <button class="nav-toggler" onclick="toggleMenu()">☰</button>
+    <div class="nav-collapse" id="navbarNav">
+      <ul class="nav-menu">
+        <li><a href="#" onclick="verregitro()">Registros</a></li>
+
+
+<li class="nav-dropdown">
+  <a href="#">Asistencia ▼</a>
+  <ul class="dropdown-menu">
+    <li><a href="#" onclick="verAsistencia()">Registrar Asistencia</a></li>
+    <li><a href="#" onclick="verReporteAsistencia()">Reporte de Asistencia</a></li>
+  </ul>
+</li>
+
+
+        <li class="nav-dropdown">
+          <a href="#">Pagos ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="vercobrarid()">Buscar por ID</a></li>
+            <li><a href="#" onclick="vercobrarnom()">Buscar por Nombre</a></li>
+            <li><a href="#" onclick="Veradeudos()">Adeudos por horario</a></li>
+            <li><a href="#" onclick="veradeudosgenerales()">Adeudos generales</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-dropdown">
+          <a href="#">Alumnos ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="vermodificar()">Modificar datos</a></li>
+            <li><a href="#" onclick="versubirdocs()">Subir documentos</a></li>
+            <li><a href="#" onclick="abrirModal('ModalExp')">Buscar Expediente</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-dropdown">
+          <a href="#">Profesores ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="verregitroProf()">Agregar Profesor</a></li>
+            <li><a href="#" onclick="verProfesores()">Ver Profesores</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-dropdown">
+          <a href="#">Grupos ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="verCrearGrupo()">Crear Grupo</a></li>
+            <li><a href="#" onclick="verAsignarAlumno()">Asignar Alumno</a></li>
+            <li><a href="#" onclick="verGrupos()">Ver Grupos</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a href="#" onclick="verCapturarCalificaciones()">Capturar Calificaciones</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a href="#" onclick="verGenerarCaratula()">Acta de Exámenes</a></li>
+            <li><a href="#" onclick="verFormatoInscripcion()">Inscripción / Reinscripción</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-dropdown">
+          <a href="#">Folios ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="verbuscarFecha()">Buscar por fecha</a></li>
+            <li><a href="#" onclick="verbuscarAlumno()">Buscar por ID alumno</a></li>
+            <li><a href="#" onclick="verbuscarId()">Buscar por ID folio</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-dropdown">
+          <a href="#">Cortes ▼</a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="corterapido()">Rápido</a></li>
+            <li><a href="#" onclick="abrirModal('ModalDes')">Por fecha</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-success" onclick="Validar()">Comenzar Mes</button>
+        <button class="btn-danger" onclick="logout()">Cerrar Sesión</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="container" id="herramientas">
+    <!-- Contenido dinámico -->
+  </div>
+
+  <!-- Modales -->
+  <div class="modal" id="ModaladdC">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Créditos de Materias</h2>
+        <span class="modal-close" onclick="cerrarModal('ModaladdC')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <input type="text" placeholder="ID del alumno" id="idAlumnoC" class="input-field">
+        <input type="text" placeholder="Materia" id="nommateC" class="input-field" list="materias">
+        <datalist id="materias">
+          <!-- Opciones de materias -->
+        </datalist>
+        <input type="number" placeholder="Calificación" id="caliAlumnoC" class="input-field">
+        <button class="btn-success btn-block" onclick="agregarcredito()">Agregar Crédito</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="ModalModiC">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Modificar Calificación</h2>
+        <span class="modal-close" onclick="cerrarModal('ModalModiC')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <input type="text" placeholder="ID del alumno" id="idAlumnoM" class="input-field">
+        <input type="text" placeholder="ID de la calificación" id="idCali" class="input-field">
+        <input type="number" placeholder="Nueva calificación" id="caliAlumnoM" class="input-field">
+        <button class="btn-success btn-block" onclick="modificarcredito()">Actualizar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="ModalExp">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Ver Expediente</h2>
+        <span class="modal-close" onclick="cerrarModal('ModalExp')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <input type="text" placeholder="ID del alumno" id="idAlumnoE" class="input-field">
+        <button class="btn-info btn-block" onclick="mandardatosexp()">Ver Expediente</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="ModalDes">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Corte por fecha</h2>
+        <span class="modal-close" onclick="cerrarModal('ModalDes')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <input type="date" id="fechacorte" class="input-field">
+        <button class="btn-info btn-block" onclick="iradesglose()">Ver desglose</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="ModalSubir">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Subir Documentos</h2>
+        <span class="modal-close" onclick="cerrarModal('ModalSubir')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="infodocs"></div>
+        <input type="file" class="input-field" id="txtdoc">
+        <div class="doc-buttons">
+          <button class="btn-success" onclick="subirDocumento('acta')">Acta</button>
+          <button class="btn-success" onclick="subirDocumento('curp')">CURP</button>
+          <button class="btn-success" onclick="subirDocumento('ine')">INE</button>
+          <button class="btn-success" onclick="subirDocumento('certificado')">Certificado</button>
+          <button class="btn-success" onclick="subirDocumento('titulo')">Título</button>
+          <button class="btn-success" onclick="subirDocumento('cedula')">Cédula</button>
+          <button class="btn-success" onclick="subirDocumento('carta')">Carta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase + JS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/conexion.js"></script>
+<script src="js/log.js"></script>
+<script src="js/numerosAletras.js"></script>
+<script src="js/operaciones.js"></script>
+<script src="js/grupos.js"></script>
+<script src="js/profesores.js"></script>
+<script src="js/vistas.js"></script>
+</body>
+</html>

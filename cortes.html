@@ -1,0 +1,236 @@
+<!-- cortes.html - Corte de Caja (sin Bootstrap) -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cortes</title>
+  <link rel="shortcut icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    /* Estilos específicos para cortes */
+    .corte-container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .corte-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .corte-header img {
+      max-height: 60px;
+    }
+
+    .corte-header h2 {
+      margin: 0;
+    }
+
+    .corte-total {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .corte-total .total-label {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .corte-total .total-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #28a745;
+    }
+
+    .corte-actions {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      background: #5a6268;
+    }
+
+    .btn-refresh {
+      background: #17a2b8;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-refresh:hover {
+      background: #138496;
+    }
+
+    /* Tabla */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .table th {
+      background: #343a40;
+      color: white;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid #333;
+    }
+
+    .table td {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+    }
+
+    .table tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .table tr:hover {
+      background: #e9ecef;
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #999;
+      padding: 30px 0;
+    }
+
+    @media print {
+      .no-print { display: none; }
+      .corte-container { box-shadow: none; border: 1px solid #ddd; }
+      body { background: white; }
+    }
+
+    @media (max-width: 600px) {
+      .corte-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .corte-total {
+        flex-direction: column;
+        text-align: center;
+      }
+      .table th, .table td {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div class="corte-container" id="corte">
+    <!-- Encabezado -->
+    <div class="corte-header">
+      <img src="img/logo.png" alt="Logo">
+      <h2>📊 Corte de Caja</h2>
+      <span><strong>Fecha:</strong> <span id="txtfecha"></span></span>
+    </div>
+
+    <!-- Total -->
+    <div class="corte-total">
+      <span class="total-label">💰 Total cobrado:</span>
+      <span class="total-value">$<span id="txttotal">0.00</span></span>
+    </div>
+
+    <!-- Botones -->
+    <div class="corte-actions no-print">
+      <button class="btn-refresh" onclick="recargar()">🔄 Recargar</button>
+      <button class="btn-back" onclick="volver()">⬅ Volver</button>
+      <button class="btn-print" onclick="imprimirCorte()" style="background:#007bff; color:white; border:none; padding:8px 20px; border-radius:5px; cursor:pointer;">🖨️ Imprimir</button>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-container">
+      <table class="table" id="tabla-cortes">
+        <thead>
+          <tr>
+            <th>Folio</th>
+            <th>Identificador</th>
+            <th>Concepto</th>
+            <th>Monto</th>
+          </tr>
+        </thead>
+        <tbody id="tablacortes">
+          <tr>
+            <td colspan="4" class="empty-message">Cargando datos...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/conexion.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/operaciones.js"></script>
+
+  <script>
+    // Función para recargar
+    function recargar() {
+      cortedesglosado();
+    }
+
+    // Función para imprimir
+    function imprimirCorte() {
+      window.print();
+    }
+
+    // Función para volver
+    function volver() {
+      window.close();
+    }
+
+    // Cargar datos automáticamente
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem("fecha")) {
+        cortedesglosado();
+      } else {
+        alert('No hay fecha de corte seleccionada');
+        document.getElementById('tablacortes').innerHTML = `
+          <tr>
+            <td colspan="4" class="empty-message">No hay datos para mostrar</td>
+          </tr>
+        `;
+      }
+    });
+  </script>
+
+</body>
+</html>

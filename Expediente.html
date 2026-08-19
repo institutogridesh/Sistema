@@ -1,0 +1,259 @@
+<!-- expediente.html - Expediente Académico (sin Bootstrap) -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expediente</title>
+  <link rel="shortcut icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    /* Estilos específicos para expediente */
+    .expediente-container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .expediente-header {
+      text-align: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .expediente-header img {
+      max-height: 60px;
+    }
+
+    .expediente-header h2 {
+      margin: 10px 0 5px;
+    }
+
+    .expediente-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+    }
+
+    .expediente-info .campo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .expediente-info .campo .label {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .expediente-info .campo .value {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .expediente-titulo {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 20px 0 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #333;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .table th {
+      background: #343a40;
+      color: white;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid #333;
+    }
+
+    .table td {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+    }
+
+    .table tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .table tr:hover {
+      background: #e9ecef;
+    }
+
+    .promedio-container {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 20px;
+      padding: 15px 20px;
+      background: #e9ecef;
+      border-radius: 8px;
+    }
+
+    .promedio-container .label {
+      font-size: 16px;
+      font-weight: bold;
+      margin-right: 15px;
+    }
+
+    .promedio-container .value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    .btn-back {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn-back:hover {
+      background: #5a6268;
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #999;
+      padding: 30px 0;
+    }
+
+    @media print {
+      .no-print { display: none; }
+      .expediente-container { box-shadow: none; border: 1px solid #ddd; }
+      body { background: white; }
+    }
+
+    @media (max-width: 600px) {
+      .expediente-info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .expediente-info .campo .value {
+        font-size: 16px;
+      }
+      .table th, .table td {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+      .promedio-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .promedio-container .label {
+        margin-right: 0;
+        margin-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div class="expediente-container" id="expediente">
+    <!-- Encabezado -->
+    <div class="expediente-header">
+      <img src="img/logo.png" alt="Logo">
+      <h2>📋 Expediente Académico</h2>
+      <span><strong>Fecha:</strong> <span id="fecha"></span></span>
+    </div>
+
+    <!-- Información del alumno -->
+    <div class="expediente-info">
+      <div class="campo">
+        <span class="label">Identificador</span>
+        <span class="value" id="txtid">-</span>
+      </div>
+      <div class="campo">
+        <span class="label">Nombre</span>
+        <span class="value" id="txtnom">-</span>
+      </div>
+      <div class="campo">
+        <span class="label">Curso</span>
+        <span class="value" id="txtcon">-</span>
+      </div>
+      <div class="campo">
+        <span class="label">Promedio</span>
+        <span class="value" id="txtprom">0.00</span>
+      </div>
+    </div>
+
+    <!-- Tabla de materias -->
+    <div class="expediente-titulo">📚 Materias y Calificaciones</div>
+    <div class="table-container">
+      <table class="table" id="tabla-materias">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Materia</th>
+            <th>Calificación</th>
+          </tr>
+        </thead>
+        <tbody id="tablamate">
+          <tr>
+            <td colspan="3" class="empty-message">Cargando materias...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  
+
+    <!-- Botón volver -->
+    <div class="no-print" style="text-align:center; margin-top:20px;">
+      <button class="btn-back" onclick="volver()">⬅ Volver</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/conexion.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/operaciones.js"></script>
+
+  <script>
+    // Función para volver
+    function volver() {
+      window.close();
+    }
+
+    // Cargar expediente automáticamente
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem("Idalumno")) {
+        imprimirexpediente();
+      } else {
+        alert('No hay alumno seleccionado');
+        document.getElementById('tablamate').innerHTML = `
+          <tr>
+            <td colspan="3" class="empty-message">No hay datos para mostrar</td>
+          </tr>
+        `;
+      }
+    });
+  </script>
+
+</body>
+</html>

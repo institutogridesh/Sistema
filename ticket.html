@@ -1,0 +1,222 @@
+<!-- ticket.html - Recibo de Pago (sin Bootstrap) -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket</title>
+  <link rel="shortcut icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    /* Estilos específicos para ticket */
+    .ticket-container {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      font-family: 'Courier New', monospace;
+    }
+
+    .ticket-header {
+      text-align: center;
+      border-bottom: 2px dashed #333;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .ticket-header img {
+      max-width: 150px;
+    }
+
+    .ticket-header h1 {
+      font-size: 20px;
+      margin: 10px 0 5px;
+    }
+
+    .ticket-info {
+      margin: 10px 0;
+      padding: 8px 0;
+      border-bottom: 1px dotted #ccc;
+    }
+
+    .ticket-info .label {
+      font-weight: bold;
+      display: inline-block;
+      width: 120px;
+    }
+
+    .ticket-info .value {
+      display: inline-block;
+    }
+
+    .ticket-total {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      padding: 15px 0;
+      margin: 15px 0;
+      border-top: 2px dashed #333;
+      border-bottom: 2px dashed #333;
+    }
+
+    .ticket-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #ddd;
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn-print {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn-print:hover {
+      background: #0056b3;
+    }
+
+    .btn-back {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn-back:hover {
+      background: #5a6268;
+    }
+
+    @media print {
+      .no-print { display: none; }
+      .ticket-container { box-shadow: none; border: 1px solid #ddd; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div class="ticket-container" id="ticket">
+    <!-- Encabezado -->
+    <div class="ticket-header">
+      <img src="img/Vnegro.png" alt="Logo">
+      <h1>Recibo de Pago</h1>
+      <p><strong>Folio:</strong> <span id="txtfolio"></span></p>
+    </div>
+
+    <!-- Datos del negocio -->
+    <div style="text-align:center; font-size:12px; margin-bottom:15px;">
+      <p>Av. ADOLFO LÓPEZ MATEOS No. 178<br>
+      COL. SAN ANTONIO EL DESMONTE, PACHUCA HGO, C.P. 42111</p>
+      <p><strong>RFC:</strong> GID030807AH1</p>
+    </div>
+
+    <!-- Información del pago -->
+    <div class="ticket-info">
+      <span class="label">Identificador:</span>
+      <span class="value" id="txtid"></span>
+    </div>
+
+    <div class="ticket-info">
+      <span class="label">Nombre:</span>
+      <span class="value" id="txtnom"></span>
+    </div>
+
+    <div class="ticket-info">
+      <span class="label">Concepto:</span>
+      <span class="value" id="txtcon"></span>
+    </div>
+
+    <div class="ticket-info">
+      <span class="label">Pagos:</span>
+      <span class="value" id="txtnump"></span>
+    </div>
+
+    <div class="ticket-info">
+      <span class="label">Monto:</span>
+      <span class="value">$<span id="txtmon"></span></span>
+    </div>
+
+    <div class="ticket-info">
+      <span class="label">Monto en texto:</span>
+      <span class="value" id="txtmonletras" style="font-size:14px;"></span>
+    </div>
+
+    <div class="ticket-info">
+      <span class="label">Cambio:</span>
+      <span class="value">$<span id="txtcam"></span></span>
+    </div>
+
+    <div class="ticket-info">
+      <span class="label">Fecha:</span>
+      <span class="value" id="fecha"></span>
+    </div>
+
+    <!-- Total -->
+    <div class="ticket-total">
+      <span id="txtmon"></span> MXN
+    </div>
+
+    <!-- Footer -->
+    <div class="ticket-footer">
+      <p>¡Gracias por su preferencia!</p>
+      <p>Este comprobante es válido para efectos fiscales</p>
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <div class="ticket-actions no-print">
+    <button class="btn-print" onclick="imprimirTicket()">🖨️ Imprimir</button>
+    <button class="btn-back" onclick="volver()">⬅ Volver</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/conexion.js"></script>
+  <script src="js/numerosAletras.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/operaciones.js"></script>
+
+  <script>
+    // Función para imprimir
+    function imprimirTicket() {
+      window.print();
+    }
+
+    // Función para volver
+    function volver() {
+      window.close();
+    }
+
+    // Cargar datos automáticamente
+    document.addEventListener('DOMContentLoaded', function() {
+      // Verificar si hay datos en localStorage
+      if (localStorage.getItem("ID")) {
+        // Ejecutar cobro
+        cobrar();
+      } else {
+        alert('No hay datos de pago para mostrar');
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!-- index.html - Login (sin Bootstrap) -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema CUG</title>
+    <link rel="shortcut icon" href="img/icono.png">
+    <link rel="stylesheet" href="css/estilo.css">
+  </head>
+  <body class="login-body">
+    <div class="login-container">
+      <div class="login-box">
+        <div align="center">
+          <img src="img/logo.png" width="80%" alt="Logo">
+        </div>
+        <input type="email" class="input-field" id="usser" placeholder="Usuario">
+        <input type="password" class="input-field" id="pass" placeholder="Contraseña">
+        <button class="btn-primary btn-block" onclick="login()">Entrar</button>
+      </div>
+    </div>
+
+    <!-- Solo un script para Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/conexion.js"></script>
+    <script src="js/log.js"></script>
+  </body>
+</html>
