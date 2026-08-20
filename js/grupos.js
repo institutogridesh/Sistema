@@ -1116,7 +1116,7 @@ async function generarActaPDF() {
             <h2 style="font-size:18px; margin:0;">COMPLEJO UNIVERSITARIO GRIDEHS</h2>
             <h3 style="font-size:16px; margin:5px 0;">ACTA DE EXÁMENES</h3>
           </div>
-          <div style="width:80px; text-align:right;"><img src="img/escudo.svg" style="max-width:80px; max-height:80px;" alt="Escudo"></div>
+          <div style="width:80px; text-align:right;"><img src="img/Escudo.svg" style="max-width:80px; max-height:80px;" alt="Escudo"></div>
         </div>
 
         <!-- Datos del programa -->
@@ -1458,7 +1458,7 @@ async function generarInscripcionPDF() {
             <h2 style="font-size:18px; margin:0;">COMPLEJO UNIVERSITARIO GRIDEHS</h2>
             <h3 style="font-size:16px; margin:5px 0;">${tipo}</h3>
           </div>
-          <div style="width:80px; text-align:right;"><img src="img/escudo.svg" style="max-width:80px; max-height:80px;" alt="Escudo"></div>
+          <div style="width:80px; text-align:right;"><img src="img/Escudo.svg" style="max-width:80px; max-height:80px;" alt="Escudo"></div>
         </div>
 
         <!-- Datos del programa -->
